@@ -20,17 +20,17 @@ The equations below omit batch and token indices. Attention weights are computed
 
 $$
 \begin{aligned}
-z_\ell &= \operatorname{RMSNorm}_\ell(S_\ell), \qquad
+z_\ell &= \mathrm{RMSNorm}_\ell(S_\ell), \qquad
 (q_\ell,k_\ell,v_\ell,g_\ell)
 = (z_\ell W_\ell^Q,z_\ell W_\ell^K,z_\ell W_\ell^V,z_\ell W_\ell^G),\\
-a_{\ell m} &= \operatorname{softmax}_{m}
- \left(\frac{\langle \operatorname{RoPE}_{\ell-1}(q_\ell),
-                         \operatorname{RoPE}_{m-1}(k_m)\rangle}{\sqrt{d_h}}\right),\\
-U_\ell &= S_\ell + \left(\operatorname{ConcatHeads}\!\left(\sum_m a_{\ell m}v_m\right)
+a_{\ell m} &= \mathrm{softmax}_{m}
+ \left(\frac{\langle \mathrm{RoPE}_{\ell-1}(q_\ell),
+                         \mathrm{RoPE}_{m-1}(k_m)\rangle}{\sqrt{d_h}}\right),\\
+U_\ell &= S_\ell + \left(\mathrm{ConcatHeads}\!\left(\sum_m a_{\ell m}v_m\right)
                  \odot \sigma(g_\ell)\right) W_\ell^O,\\
-F &= \operatorname{Concat}(U_1,\ldots,U_L)W_F,\\
-n &= \operatorname{RMSNorm}(F), \qquad
-Y = F + \big(\operatorname{SiLU}(nW_g)\odot(nW_u)\big)W_d .
+F &= \mathrm{Concat}(U_1,\ldots,U_L)W_F,\\
+n &= \mathrm{RMSNorm}(F), \qquad
+Y = F + \big(\mathrm{SiLU}(nW_g)\odot(nW_u)\big)W_d .
 \end{aligned}
 $$
 
