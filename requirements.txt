@@ -1,0 +1,5 @@
+# Required for the CPU reference. Use a compatible build with torch.nn.attention.
+torch
+
+# Verified environment: PyTorch 2.12.1+cu130, CUDA 13.0, Liger Kernel 0.8.5.
+# Liger Kernel is optional and required only for the fused CUDA path.

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" role="img" aria-labelledby="title desc">
+<title id="title">Standard Transformer and ParDepth</title>
+<desc id="desc">Both backbones are horizontal. ParDepth collects every block output independently, performs bidirectional gated depth attention with pre-normalization and residuals, concatenates and projects all outputs, and applies a single SwiGLU with pre-normalization and residual before the final normalization and language model head.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker>
+  <style>
+    text{font-family:Inter,Arial,Helvetica,sans-serif;fill:#172b42;font-size:17px;text-anchor:middle;dominant-baseline:middle}
+    .title{font-size:23px;font-weight:700;text-anchor:start}
+    .block{fill:#e8f0fb;stroke:#6486b5;stroke-width:1.4}
+    .neutral{fill:#f4f6f9;stroke:#a0aec0;stroke-width:1.4}
+    .state{fill:#f5f3ff;stroke:#9286ba;stroke-width:1.4}
+    .attn{fill:#e9e5fa;stroke:#8973b6;stroke-width:1.4}
+    .fusion{fill:#fff0dc;stroke:#c58d42;stroke-width:1.4}
+    .ffn{fill:#e7f4ec;stroke:#649b79;stroke-width:1.4}
+    .edge{fill:none;stroke:#475569;stroke-width:1.8;marker-end:url(#arrow)}
+    .sub{font-size:13px;fill:#475569}
+  </style>
+</defs>
+<rect width="1120" height="640" fill="white"/>
+<rect x="24" y="20" width="1072" height="142" rx="12" fill="none" stroke="#d0d9e4" stroke-width="1.4"/>
+<text class="title" x="46" y="45">Standard Transformer</text>
+<!-- Standard horizontal backbone -->
+<g><rect class="neutral" x="47" y="85" width="102" height="42" rx="6"/><text x="98" y="106">Embed</text></g>
+<g><rect class="block" x="180" y="85" width="120" height="42" rx="6"/><text x="240" y="106">Block 1</text></g>
+<g><rect class="block" x="340" y="85" width="120" height="42" rx="6"/><text x="400" y="106">Block 2</text></g>
+<text x="520" y="106" font-size="22">···</text>
+<g><rect class="block" x="580" y="85" width="120" height="42" rx="6"/><text x="640" y="106">Block L</text></g>
+<g><rect class="neutral" x="750" y="85" width="130" height="42" rx="6"/><text x="815" y="106">RMSNorm</text></g>
+<g><rect class="neutral" x="930" y="85" width="130" height="42" rx="6"/><text x="995" y="106">LM Head</text></g>
+<path class="edge" d="M149 106 H180"/><path class="edge" d="M300 106 H340"/><path class="edge" d="M460 106 H500"/><path class="edge" d="M540 106 H580"/><path class="edge" d="M700 106 H750"/><path class="edge" d="M880 106 H930"/>
+<!-- ParDepth horizontal backbone, independent layer states -->
+<rect x="24" y="182" width="1072" height="438" rx="12" fill="none" stroke="#d0d9e4" stroke-width="1.4"/>
+<text class="title" x="46" y="208">ParDepth</text>
+<g><rect class="neutral" x="47" y="242" width="102" height="42" rx="6"/><text x="98" y="263">Embed</text></g>
+<g><rect class="block" x="180" y="242" width="120" height="42" rx="6"/><text x="240" y="263">Block 1</text></g>
+<g><rect class="block" x="340" y="242" width="120" height="42" rx="6"/><text x="400" y="263">Block 2</text></g>
+<text x="520" y="263" font-size="22">···</text>
+<g><rect class="block" x="580" y="242" width="120" height="42" rx="6"/><text x="640" y="263">Block L</text></g>
+<path class="edge" d="M149 263 H180"/><path class="edge" d="M300 263 H340"/><path class="edge" d="M460 263 H500"/><path class="edge" d="M540 263 H580"/>
+<g><rect class="state" x="200" y="314" width="80" height="32" rx="5"/><text x="240" y="330">X<tspan baseline-shift="sub" font-size="12">1</tspan></text></g>
+<g><rect class="state" x="360" y="314" width="80" height="32" rx="5"/><text x="400" y="330">X<tspan baseline-shift="sub" font-size="12">2</tspan></text></g>
+<text x="520" y="330" font-size="22">···</text>
+<g><rect class="state" x="600" y="314" width="80" height="32" rx="5"/><text x="640" y="330">X<tspan baseline-shift="sub" font-size="12">L</tspan></text></g>
+<path class="edge" d="M240 284 V314"/><path class="edge" d="M400 284 V314"/><path class="edge" d="M640 284 V314"/>
+<path class="edge" d="M240 346 V373"/><path class="edge" d="M400 346 V373"/><path class="edge" d="M640 346 V373"/>
+<rect class="attn" x="180" y="373" width="520" height="58" rx="6"/>
+<text x="440" y="392" font-weight="600">Gated Depth Attention</text>
+<text class="sub" x="440" y="414">Independent Projections · Bidirectional · Pre-Norm + Residual</text>
+<!-- All depth slots preserved to the fusion; no stray paths -->
+<path class="edge" d="M240 431 V457"/><path class="edge" d="M400 431 V457"/><path class="edge" d="M640 431 V457"/>
+<rect class="fusion" x="180" y="457" width="520" height="42" rx="6"/>
+<text x="440" y="478" font-weight="600">Concat + Linear Fusion</text>
+<path class="edge" d="M440 499 V525"/>
+<rect class="ffn" x="340" y="525" width="200" height="60" rx="6"/>
+<text x="440" y="545" font-weight="600">SwiGLU</text>
+<text class="sub" x="440" y="568">Pre-Norm + Residual</text>
+<path class="edge" d="M540 555 H750"/>
+<rect class="neutral" x="750" y="534" width="130" height="42" rx="6"/><text x="815" y="555">RMSNorm</text>
+<path class="edge" d="M880 555 H930"/>
+<rect class="neutral" x="930" y="534" width="130" height="42" rx="6"/><text x="995" y="555">LM Head</text>
+</svg>
